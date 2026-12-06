@@ -1,6 +1,6 @@
 /**
  * OpenIdentityProvider
- * Copyright (C) 2019-2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -49,7 +49,7 @@ export class UserGroupPresenter extends Component<{ userGroupId: number; }>
     {
         const response = await this.apiService.usergroups._any_.get(this.input.userGroupId);
         if(response.statusCode !== 200)
-            throw new Error("todo implement me");
+            throw new Error("FIXME implement me");
         this.userGroupName = response.data.name;
     }
 }

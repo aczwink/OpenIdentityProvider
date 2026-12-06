@@ -1,6 +1,6 @@
 /**
  * OpenIdentityProvider
- * Copyright (C) 2019-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -50,7 +50,7 @@ export class UserValuePresenter extends Component<{ userId: string; }>
     {
         const response = await this.apiService.users._any_.get(this.input.userId);
         if(response.statusCode !== 200)
-            throw new Error("todo implement me");
+            throw new Error("FIXME implement me");
         this.userName = response.data.userAccount.name;
     }
 }

@@ -1,6 +1,6 @@
 /**
  * OpenIdentityProvider
- * Copyright (C) 2024-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2024-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -115,9 +115,9 @@ export class ActiveDirectoryService
     public async AddPolicyToGPO(gpoId: string, policyDefinition: GPOPolicyValueDefinition[])
     {
         /*
-        #TODO: we require samba 4.20 at least (for loading GPOs; 4.19 has a bug)
-        #TODO: even for ubuntu:25.04 samba remote auth seems to be broken :S
-        #TODO: even for ubuntu:latest the remote loading does not seem to be possible -.-
+        #FIXME: we require samba 4.20 at least (for loading GPOs; 4.19 has a bug)
+        #FIXME: even for ubuntu:25.04 samba remote auth seems to be broken :S
+        #FIXME: even for ubuntu:latest the remote loading does not seem to be possible -.-
         For now we write this into a file to a shared location by this and the AD container, and the AD container will import it
 
         const stdin = JSON.stringify(policyDefinition);
@@ -324,7 +324,7 @@ export class ActiveDirectoryService
             return undefined;
         const lines = result.stdOut.trim().split("\n");
         if(lines.length !== 2)
-            throw new Error("TODO");
+            throw new Error("FIXME");
         const parts = lines[1].trim().split(" ");
         const value = parts[1];
 
@@ -341,7 +341,7 @@ export class ActiveDirectoryService
             return null;
         //const kvs = this.ParseLineBasedKeyValuePairs(result.stdOut)
         //console.log(kvs);
-        throw new Error("TODO: not implemented");
+        throw new Error("FIXME: not implemented");
     }
 
     public async QueryGroup(sAMAccountName: string)
@@ -350,8 +350,8 @@ export class ActiveDirectoryService
         if(result.exitCode === 255)
             return undefined;
         if(result.exitCode === 0)
-            return null; //TODO: group exists, return data
-        throw new Error("TODO: not implemented");
+            return null; //FIXME: group exists, return data
+        throw new Error("FIXME: not implemented");
     }
 
     public async QueryGroupMembers(sAMAccountName: string)
@@ -373,7 +373,7 @@ export class ActiveDirectoryService
             const kvs = this.ParseLineBasedKeyValuePairs(result.stdOut);
             return kvs as UserProperties;
         }
-        throw new Error("TODO: not implemented");
+        throw new Error("FIXME: not implemented");
     }
 
     public async RemoveGroupFromDomainAdmins(sAMAccountName: string)
@@ -506,6 +506,6 @@ export class ActiveDirectoryService
         //there is currently no better option that this. The stdin method does not work reliably
         const result = await this.CallSambaToolAsUser(["user", "setpassword", sAMAccountName, '--newpassword="' + newPassword + '"'], SambaToolAuth.LDB_URL, admin_sAMAccountName, adminPW);
         if(result.exitCode !== 0)
-            throw new Error("TODO: couldn't set password");
+            throw new Error("FIXME: couldn't set password");
     }
 }

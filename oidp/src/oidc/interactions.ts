@@ -1,6 +1,6 @@
 /**
  * OpenIdentityProvider
- * Copyright (C) 2024-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2024-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -134,7 +134,7 @@ interactionsRouter.post('/interaction/:uid/confirm', setNoCache, parseURLEncoded
         // we'll be modifying existing grant in existing session
         grant = await provider.Grant.find(grantId);
         if(grant === undefined)
-            throw new Error("TODO: implement me");
+            throw new Error("FIXME: implement me");
     }
     else
     {

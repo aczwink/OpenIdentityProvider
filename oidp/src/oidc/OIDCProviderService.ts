@@ -1,6 +1,6 @@
 /**
  * OpenIdentityProvider
- * Copyright (C) 2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2024-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -138,7 +138,7 @@ const oidcConfig: Configuration = {
 
                         email: user.eMailAddress,
                         given_name: user.givenName,
-                        name: user.givenName //TODO: UPN,
+                        name: user.givenName //FIXME: UPN,
                     };
                 }
 
@@ -161,7 +161,7 @@ const oidcConfig: Configuration = {
             title: errorOut.error,
             description: errorOut.error_description,
 
-            //TODO: fix this
+            //FIXME: fix this
             uid: 0,
             client: {
                 tosUri: "",
